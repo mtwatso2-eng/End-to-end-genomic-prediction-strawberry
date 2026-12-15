@@ -1,5 +1,5 @@
 # A comparison of end-to-end genomic prediction of images and text with conventional methods
-This repository contains the code for the genome-to-image and genome-to-text prediction experiments described Watson et al., 2026 (in review).
+This repository contains the code for the genome-to-image and genome-to-text prediction experiments reported in Watson et al., 2026 (in review).
 
 ## Starting inputs
 
