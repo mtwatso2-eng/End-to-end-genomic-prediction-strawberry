@@ -35,7 +35,9 @@ End-to-end (`Image experiment/end-to-end/`):
 6. `07_run_rrblup_embeddings.py`: rrBLUP prediction of VAE embeddings into `predicted_embeddings/`.
 10. `10_get_correlations.py`: decodes the rrBLUP-predicted embeddings of each test clone and compares end-to-end test accuracy of LWR, B, G, R and Redness with the conventional rrBLUP trait predictions from step 04. Shape index is computed by the shared helper but not scored, as in the notebook. Writes `endToEndTraitCorrelations.csv`.
 11. `11_make_figures.py`: writes PNG figures to `end-to-end/figures/`: the prediction mosaic, the end-to-end minus conventional difference plot with its t-test, the accuracy box plot, and the VAE embedding correlation heatmap. Needs step 10 first.
-12. `12_make_reconstruction_table.py`: VAE reconstruction of each seed's test images (pixel MSE on the 0-255 scale, and r² for LWR, R, G, B and Redness). Writes `reconstruction_metrics.csv` and `table1_vae_reconstruction.csv` (manuscript Table 1). Needs step 05 outputs.
+12. `12_make_reconstruction_table.py`: VAE reconstruction of each seed's test images (pixel MSE on the 0-255 scale, and r² for LWR, R, G, B and Redness). Writes `reconstruction_metrics.csv` and `table1_vae_reconstruction.csv` (VAE rows of manuscript Table 1). Needs step 05 outputs. The PCA rows of Table 1 are written by `PCA/09_run_pca_features.py` into `PCA/reconstruction_metrics.csv`; no script yet assembles them into the Table 1 layout.
+13. `13_make_ssim_table.py`: SSIM of VAE and PCA reconstructions, writes `ssim_metrics.csv` and `ssim_table.csv`. Needs step 05 and PCA step 09.
+14. `14_make_figure3.py`: Figure 3 (end-to-end minus conventional accuracy for VAE, PCs and raw-predicted features). Reads only pipeline CSVs and writes `figures/figure3_prediction_accuracy_difference.png` and `figures/figure3_points.csv`. Needs steps 04, 09 (raw), 10 and PCA step 09.
 
 PCA (`Image experiment/PCA/`):
 
@@ -44,6 +46,7 @@ PCA (`Image experiment/PCA/`):
 Raw (`Image experiment/raw/`):
 
 8. `08_run_rrblup_raw_features.py`: rrBLUP prediction of raw pixel features (clone means) via `predictingRawImageFeatures.R`, writing into `raw/rawFeatures/`.
+9. `09_run_raw_end_to_end.py`: decodes each test clone's rrBLUP-predicted pixels into an image and scores its extracted traits against the clone means, the same way as step 10. Writes `rawEndToEndTraitCorrelations.csv` (method `raw-predicted`). Needs step 08.
 
 Shared (in `Shared/`):
 
