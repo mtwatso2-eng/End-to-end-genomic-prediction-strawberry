@@ -1,4 +1,5 @@
-# Strawberry end-to-end prediction
+# A comparison of end-to-end genomic prediction of images and1
+text with conventional methods
 This repository contains the code for the genome-to-image and genome-to-text prediction experiments described in "A comparison of end-to-end genomic prediction of images and1
 text with conventional methods" by Watson et al., 2026 (in review).
 
